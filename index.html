@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>📚 StudyMate</h2>
+
+        <nav>
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#tasks">📝 My Tasks</a>
+            <a href="#calendar-section">📅 Calendar</a>
+            <a href="#statistics">📊 Statistics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay focused.</p>
+            <p>Keep learning! ✨</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header id="dashboard">
+            <div>
+                <h1>Welcome Back! 👋</h1>
+                <p>Let's make today productive.</p>
+            </div>
+
+            <div class="header-actions">
+                <span id="todayDate"></span>
+                <button id="themeBtn" class="theme-btn">🌙</button>
+            </div>
+        </header>
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <p>Progress</p>
+                <h2 id="progressNumber">0%</h2>
+            </div>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="panel progress-panel">
+            <h2>Study Progress</h2>
+            <p>Keep going! Every completed task counts.</p>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <span id="progressText">0% completed</span>
+        </section>
+
+        <!-- TASK MANAGEMENT -->
+        <section class="panel" id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Study Tasks 📝</h2>
+                    <p>Organize your daily learning activities.</p>
+                </div>
+            </div>
+
+            <form id="taskForm" class="task-form">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your study task"
+                    required
+                >
+
+                <select id="subjectInput" required>
+                    <option value="">Select Subject</option>
+                    <option>Mathematics</option>
+                    <option>Science</option>
+                    <option>Programming</option>
+                    <option>English</option>
+                    <option>Computer Science</option>
+                    <option>Other</option>
+                </select>
+
+                <select id="priorityInput">
+                    <option value="Medium">Medium Priority</option>
+                    <option value="High">High Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <input type="date" id="taskDate">
+
+                <button type="submit" id="submitBtn">
+                    + Add Task
+                </button>
+
+                <button type="button" id="cancelEdit" class="cancel-btn hidden">
+                    Cancel
+                </button>
+
+            </form>
+
+            <!-- SEARCH -->
+            <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="🔍 Search your tasks..."
+            >
+
+            <!-- FILTERS -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <ul id="taskList" class="task-list"></ul>
+
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="panel" id="calendar-section">
+
+            <h2>Study Calendar 📅</h2>
+            <p>Click a date to view its scheduled tasks.</p>
+
+            <div class="calendar-header">
+                <button id="prevMonth">←</button>
+                <h3 id="monthYear"></h3>
+                <button id="nextMonth">→</button>
+            </div>
+
+            <div id="calendar" class="calendar-grid"></div>
+
+            <div class="selected-tasks">
+                <h3 id="selectedDateTitle">Select a date</h3>
+                <ul id="dateTasks"></ul>
+            </div>
+
+        </section>
+
+        <!-- UPCOMING DEADLINES -->
+        <section class="panel">
+            <h2>Upcoming Deadlines ⏰</h2>
+            <ul id="upcomingTasks" class="simple-list"></ul>
+        </section>
+
+        <!-- SUBJECT STATISTICS -->
+        <section class="panel" id="statistics">
+
+            <h2>Subject Statistics 📚</h2>
+            <p>Track your learning progress by subject.</p>
+
+            <div id="subjectStats"></div>
+
+        </section>
+
+        <footer>
+            <p>Made with ❤️ | StudyMate Smart Study Planner</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
